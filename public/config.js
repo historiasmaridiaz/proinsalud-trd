@@ -1,0 +1,1 @@
+const config={"url":"https://hpwaaupqbjsiqfgzfzed.supabase.co","key":"sb_publishable_Xn2A-f1P5X3IafL7crPfZg__V-K5kpu"}
