@@ -1,27 +1,145 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta name="theme-color" content="#151f37">
-<link rel="icon" href="./logo.jpeg" type="image/jpeg">
-<title>PROINSALUD · Gestión documental V5.9.5</title>
-<link rel="stylesheet" href="./style.css?v=5.9.5">
+<script>if(new URLSearchParams(location.search).get("view")==="booking" || new URLSearchParams(location.search).get("booking")==="1") location.replace("/booking.html"+location.search+location.hash);</script>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>GMS CONTROL V5.5</title>
+  <link rel="stylesheet" href="/css/Styles.css?v=55">
 </head>
 <body>
-<div id="shell" aria-live="polite"></div>
-<dialog></dialog>
-<div id="notice" role="status"></div>
-<article></article>
-<script src="./config.js?v=5.9.5"></script>
-<script src="./jszip.min.js"></script>
-<script src="./excel.js?v=5.9.5"></script>
-<script src="./org-layout.js"></script>
-<script src="./records.js?v=5.9.5"></script>
-<script src="./analysis59.js?v=5.9.5"></script>
-<script src="./exports59.js?v=5.9.5"></script>
-<script src="./app.js?v=5.9.5"></script>
+<script src="/js/busy.js?v=55"></script>
+<script src="/js/bridge.js?v=55"></script>
+  <div id="gms-loading-bar" class="loading-bar"></div>
+
+<section id="login-view" class="login-view">
+  <div class="login-panel">
+    <div class="brand-lockup brand-lockup--login">
+      <div class="brand-mark">GMS</div>
+      <div>
+        <div class="brand-name">GARAJE MOTO SPA</div>
+        <div class="brand-system">GMS CONTROL</div>
+      </div>
+    </div>
+
+    <div class="login-copy">
+      <span class="eyebrow">CONTROL OPERACIONAL Y EMPRESARIAL</span>
+      <h1>Todo el negocio, en un solo lugar.</h1>
+      <p>Agenda, órdenes, clientes, caja, inventario, calidad y análisis con procesos estandarizados.</p>
+    </div>
+
+    <form id="login-form" class="login-form" autocomplete="on">
+      <label class="field">
+        <span>Usuario</span>
+        <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="admin">
+      </label>
+      <label class="field">
+        <span>Contraseña</span>
+        <div class="password-wrap">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+          <button class="icon-btn" type="button" data-toggle-password="login-password" aria-label="Mostrar contraseña">◉</button>
+        </div>
+      </label>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">
+        <span>Ingresar a GMS CONTROL</span>
+      </button>
+      <div id="login-message" class="form-message"></div>
+    </form>
+
+    <div class="login-foot">GARAJE MOTO SPA · Pasto, Colombia</div>
+  </div>
+
+  <div class="login-visual" aria-hidden="true">
+    <div class="visual-grid"></div>
+    <div class="visual-card visual-card--one">
+      <span class="visual-kicker">OPERACIÓN</span>
+      <strong>10 etapas</strong>
+      <small>de reserva a entrega</small>
+    </div>
+    <div class="visual-card visual-card--two">
+      <span class="visual-kicker">CONTROL</span>
+      <strong>Tiempo real</strong>
+      <small>agenda · caja · inventario</small>
+    </div>
+    <div class="visual-line"></div>
+  </div>
+</section>
+
+<div id="app-shell" class="app-shell is-hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <button class="brand-lockup brand-lockup--button" data-route="dashboard" aria-label="Ir al dashboard">
+        <div class="brand-mark">GMS</div>
+        <div class="brand-copy">
+          <div class="brand-name">GARAJE MOTO SPA</div>
+          <div class="brand-system">GMS CONTROL</div>
+        </div>
+      </button>
+      <button id="sidebar-collapse" class="icon-btn sidebar-collapse" aria-label="Contraer menú">‹</button>
+    </div>
+
+    <nav id="sidebar-nav" class="sidebar-nav" aria-label="Navegación principal"></nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong id="sidebar-sede">Sede principal</strong>
+          <small>Conectado</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-stage">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Abrir menú">☰</button>
+        <div>
+          <div id="page-kicker" class="page-kicker">GMS CONTROL</div>
+          <h2 id="page-title" class="page-title">Dashboard</h2>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="global-search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="global-search-input" class="global-search" type="search" placeholder="Buscar cliente, placa, orden..." autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </div>
+
+        <button id="notification-btn" class="icon-btn notification-btn" aria-label="Notificaciones">
+          ♢
+          <span id="notification-badge" class="notification-badge is-hidden">0</span>
+        </button>
+
+        <button id="user-menu-btn" class="user-chip" aria-haspopup="menu" aria-expanded="false">
+          <span id="user-avatar" class="user-avatar">A</span>
+          <span class="user-chip-copy">
+            <strong id="user-name">Administrador</strong>
+            <small id="user-role">ADMINISTRADOR</small>
+          </span>
+          <span>⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+  </div>
+
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navegación móvil"></nav>
+</div>
+
+<div id="modal-root" class="modal-root" aria-live="polite"></div>
+<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+<div id="search-results" class="search-results is-hidden"></div>
+<div id="user-menu" class="popover user-menu is-hidden" role="menu"></div>
+<div id="notification-panel" class="popover notification-panel is-hidden"></div>
+
+  <script src="/js/ScriptsCore.js?v=55"></script>
+  <script src="/js/ScriptsModules.js?v=55"></script>
+<script src="/js/v5.js?v=55"></script>
 </body>
 </html>

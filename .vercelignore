@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+private/
+*.xlsx
+*.xls
+*.rar
+*.zip
+*.pem
+*.crt
+*.key
+node_modules/

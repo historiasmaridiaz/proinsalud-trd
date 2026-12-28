@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Reserva | GARAJE MOTO SPA</title>
+  <link rel="stylesheet" href="/css/PublicStyles.css?v=55">
+</head>
+<body>
+<script src="/js/busy.js?v=55"></script>
+<script src="/js/bridge.js?v=55"></script>
+  <div id="public-loading" class="public-loading"></div>
+  <main class="booking-shell">
+    <header class="booking-header">
+      <div class="public-brand">
+        <span class="public-mark">GMS</span>
+        <div><strong>GARAJE MOTO SPA</strong><small>Reserva tu servicio</small></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px"><button id="lookup-booking-btn" class="btn" style="min-height:36px;padding:7px 11px">Consultar reserva</button><div class="booking-secure">Reserva directa · datos protegidos</div></div>
+    </header>
+
+    <section class="booking-hero">
+      <span class="public-eyebrow">CUIDADO PROFESIONAL DE MOTOCICLETAS</span>
+      <h1>Agenda tu moto sin llamadas ni esperas.</h1>
+      <p>Selecciona el servicio, consulta únicamente horarios disponibles y confirma tu reserva.</p>
+    </section>
+
+    <section id="booking-app" class="booking-card">
+      <div class="booking-steps">
+        <span data-step-pill="1" class="active">1. Servicio</span>
+        <span data-step-pill="2">2. Fecha</span>
+        <span data-step-pill="3">3. Datos</span>
+        <span data-step-pill="4">4. Confirmación</span>
+      </div>
+      <div id="booking-content"></div>
+    </section>
+
+    <footer class="booking-footer">GARAJE MOTO SPA · GMS CONTROL</footer>
+  </main>
+  <script src="/js/PublicScripts.js?v=55"></script>
+</body>
+</html>

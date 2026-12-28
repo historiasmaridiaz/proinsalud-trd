@@ -1,0 +1,3 @@
+// Read-only database test: no data or passwords printed, no business writes.
+const {getPool,readState}=require('../server/db');const {performance}=require('node:perf_hooks');
+(async()=>{for(let i=1;i<=3;i++){const t=performance.now();const info=(await readState(getPool())).cacheInfo;console.log(`Consulta ${i}: ${Math.round(performance.now()-t)} ms; tablas transferidas=${info.loadedTables}; registros transferidos=${info.loadedRows}`);}console.log('Conexión y migración V3 verificadas. No se modificaron registros.');})().catch(e=>{console.error('Error:',e.code||e.name,e.code==='42P01'?'Ejecuta supabase/03_actualizacion_v3.sql en SQL Editor.':'Verifica conexión y certificado.');process.exitCode=1;}).finally(async()=>{try{await getPool().end();}catch(_){}});
