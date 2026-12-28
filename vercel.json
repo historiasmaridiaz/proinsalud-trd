@@ -64,5 +64,6 @@
       "source": "/exec",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "installCommand": "npm install --no-audit --no-fund"
 }
